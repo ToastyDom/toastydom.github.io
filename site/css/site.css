@@ -557,16 +557,17 @@ body:has(.theme-input:focus-visible) .theme-toggle {
 
 .news-list { max-width: 46rem; }
 
+/* One compact row per update: date column | linked headline. */
 .news-item {
   display: grid;
   grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: baseline;
   gap: 1.25rem;
-  padding-block: 1.4rem;
+  padding-block: .85rem;
   border-bottom: 1px solid var(--rule);
 }
 .news-list > .news-item:first-child { padding-top: 0; }
-.news-list > .news-item:last-child { border-bottom: 0; padding-bottom: 0; }
-.news-more .news-item:last-child { border-bottom: 0; }
+.news-list > .news-item:last-of-type { border-bottom: 0; padding-bottom: 0; }
 
 .news-date {
   font-family: var(--display);
@@ -575,8 +576,15 @@ body:has(.theme-input:focus-visible) .theme-toggle {
   letter-spacing: .07em;
   text-transform: uppercase;
   color: var(--ink-mute);
-  padding-top: .3rem;
   white-space: nowrap;
+}
+
+/* The "More" control sits at the top-right of the row, so the body is the
+   positioning context and the headline leaves room for it. */
+.news-body {
+  position: relative;
+  font-size: .97rem;
+  color: var(--ink-soft);
 }
 
 .news-title {
@@ -584,32 +592,25 @@ body:has(.theme-input:focus-visible) .theme-toggle {
   font-weight: 600;
   line-height: 1.35;
   color: var(--ink);
-  margin-bottom: .35rem;
+  padding-right: 4.5rem;
 }
 
-.news-body { font-size: .97rem; color: var(--ink-soft); }
-
-/* "Read more" link — the arrow slides out on hover. */
-.news-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .35rem;
-  margin-top: .6rem;
-  font-family: var(--display);
-  font-size: .82rem;
-  font-weight: 600;
-  color: var(--accent);
-  transition: gap .18s ease;
-}
-.news-link:hover { gap: .6rem; }
-.news-link svg { width: .85rem; height: .85rem; }
 .news-body strong { color: var(--ink); font-weight: 600; }
 .news-body a {
   color: var(--accent);
   border-bottom: 1px solid transparent;
-  transition: border-color .18s ease;
+  transition: border-color .18s ease, color .18s ease;
 }
 .news-body a:hover { border-color: var(--accent); }
+.news-title a { color: inherit; border-bottom: 0; }
+.news-title a:hover { color: var(--accent); }
+
+/* Optional one-liner under the newest headline (date, place, …). */
+.news-summary {
+  margin: .2rem 0 0;
+  font-size: .88rem;
+  color: var(--ink-mute);
+}
 
 /* An emerald dot marks the most recent entry. */
 .news-item.is-latest .news-date::before {
@@ -622,59 +623,134 @@ body:has(.theme-input:focus-visible) .theme-toggle {
   vertical-align: .12em;
 }
 
-/* "Show all" — a <details> holding the older entries. */
-.news-more { border: 0; }
+/* "More" — the longer description of one update, on demand. */
 .news-more > summary {
+  position: absolute;
+  top: 0; right: 0;
+  height: 1.38rem;             /* one headline line, so it centres on it */
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-family: var(--display);
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--ink-mute);
+  transition: color .18s ease;
+}
+.news-more > summary::-webkit-details-marker { display: none; }
+.news-more > summary:hover,
+.news-more[open] > summary { color: var(--accent); }
+.news-more > summary .chev {
+  width: .78rem; height: .78rem;
+  transition: transform .2s ease;
+}
+.news-more[open] > summary .chev { transform: rotate(180deg); }
+.news-more > p {
+  margin: .55rem 0 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent-line);
+  font-size: .94rem;
+  line-height: 1.65;
+}
+
+/* --- "Show N older / more" toggle, shared by News and Publications ---
+   An empty <details> placed as the last child of an .is-collapsible list.
+   Phones only (see 13. RESPONSIVE); the number comes from a CSS counter
+   over the entries it hides, so it never needs editing. */
+.is-collapsible { counter-reset: collapsed; }
+.is-collapsible > article:nth-of-type(n+3) { counter-increment: collapsed; }
+.list-toggle .toggle-count::before { content: counter(collapsed); }
+/* Screen readers skip counter() text, so the same number is also written as
+   a literal string, picked by how many entries the list has. Covers up to 30
+   hidden entries; beyond that the counter above still shows it visually. */
+.is-collapsible:has(> article:nth-of-type(3):last-of-type) .toggle-count::before { content: "1"; }
+.is-collapsible:has(> article:nth-of-type(4):last-of-type) .toggle-count::before { content: "2"; }
+.is-collapsible:has(> article:nth-of-type(5):last-of-type) .toggle-count::before { content: "3"; }
+.is-collapsible:has(> article:nth-of-type(6):last-of-type) .toggle-count::before { content: "4"; }
+.is-collapsible:has(> article:nth-of-type(7):last-of-type) .toggle-count::before { content: "5"; }
+.is-collapsible:has(> article:nth-of-type(8):last-of-type) .toggle-count::before { content: "6"; }
+.is-collapsible:has(> article:nth-of-type(9):last-of-type) .toggle-count::before { content: "7"; }
+.is-collapsible:has(> article:nth-of-type(10):last-of-type) .toggle-count::before { content: "8"; }
+.is-collapsible:has(> article:nth-of-type(11):last-of-type) .toggle-count::before { content: "9"; }
+.is-collapsible:has(> article:nth-of-type(12):last-of-type) .toggle-count::before { content: "10"; }
+.is-collapsible:has(> article:nth-of-type(13):last-of-type) .toggle-count::before { content: "11"; }
+.is-collapsible:has(> article:nth-of-type(14):last-of-type) .toggle-count::before { content: "12"; }
+.is-collapsible:has(> article:nth-of-type(15):last-of-type) .toggle-count::before { content: "13"; }
+.is-collapsible:has(> article:nth-of-type(16):last-of-type) .toggle-count::before { content: "14"; }
+.is-collapsible:has(> article:nth-of-type(17):last-of-type) .toggle-count::before { content: "15"; }
+.is-collapsible:has(> article:nth-of-type(18):last-of-type) .toggle-count::before { content: "16"; }
+.is-collapsible:has(> article:nth-of-type(19):last-of-type) .toggle-count::before { content: "17"; }
+.is-collapsible:has(> article:nth-of-type(20):last-of-type) .toggle-count::before { content: "18"; }
+.is-collapsible:has(> article:nth-of-type(21):last-of-type) .toggle-count::before { content: "19"; }
+.is-collapsible:has(> article:nth-of-type(22):last-of-type) .toggle-count::before { content: "20"; }
+.is-collapsible:has(> article:nth-of-type(23):last-of-type) .toggle-count::before { content: "21"; }
+.is-collapsible:has(> article:nth-of-type(24):last-of-type) .toggle-count::before { content: "22"; }
+.is-collapsible:has(> article:nth-of-type(25):last-of-type) .toggle-count::before { content: "23"; }
+.is-collapsible:has(> article:nth-of-type(26):last-of-type) .toggle-count::before { content: "24"; }
+.is-collapsible:has(> article:nth-of-type(27):last-of-type) .toggle-count::before { content: "25"; }
+.is-collapsible:has(> article:nth-of-type(28):last-of-type) .toggle-count::before { content: "26"; }
+.is-collapsible:has(> article:nth-of-type(29):last-of-type) .toggle-count::before { content: "27"; }
+.is-collapsible:has(> article:nth-of-type(30):last-of-type) .toggle-count::before { content: "28"; }
+.is-collapsible:has(> article:nth-of-type(31):last-of-type) .toggle-count::before { content: "29"; }
+.is-collapsible:has(> article:nth-of-type(32):last-of-type) .toggle-count::before { content: "30"; }
+.is-collapsible:has(> article:nth-of-type(3):last-of-type) .list-toggle .plural { display: none; }
+
+.list-toggle { display: none; }
+.list-toggle > summary {
   list-style: none;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: .4rem;
-  margin-top: 1.1rem;
   font-family: var(--display);
   font-size: .84rem;
   font-weight: 600;
   color: var(--accent);
   transition: gap .18s ease;
 }
-.news-more > summary::-webkit-details-marker { display: none; }
-.news-more > summary:hover { gap: .62rem; }
-.news-more > summary .chev {
+.list-toggle > summary::-webkit-details-marker { display: none; }
+.list-toggle > summary:hover { gap: .62rem; }
+.list-toggle > summary .chev {
   width: .85rem; height: .85rem;
   transition: transform .2s ease;
 }
-.news-more[open] > summary .chev { transform: rotate(180deg); }
-.news-more > summary .label-more { display: inline; }
-.news-more > summary .label-less { display: none; }
-.news-more[open] > summary .label-more { display: none; }
-.news-more[open] > summary .label-less { display: inline; }
-/* Older entries sit flush under the visible ones. */
-.news-more .news-item:first-child { border-top: 0; }
+.list-toggle[open] > summary .chev { transform: rotate(180deg); }
+.list-toggle > summary .label-less { display: none; }
+.list-toggle[open] > summary .label-more { display: none; }
+.list-toggle[open] > summary .label-less { display: inline; }
 
 
 /* =========================================================================
    8. PUBLICATIONS — hairline-separated text list. No boxes, no thumbnails.
-   The abstract lives in a <details> that expands in place.
+   Authors, abstract and links live in a "Paper details" <details>.
    ========================================================================= */
 
 .pub-list { max-width: 50rem; }
 
+/* One compact row per paper: linked title, then one meta line with the
+   "Paper details" control at its right. */
 .pub {
-  padding-block: 1.6rem;
+  padding-block: 1.05rem;
   border-bottom: 1px solid var(--rule);
 }
 .pub:first-child { padding-top: 0; }
-.pub:last-child { border-bottom: 0; padding-bottom: 0; }
+.pub:last-of-type { border-bottom: 0; padding-bottom: 0; }
+
+.pub-foot { position: relative; }
 
 .pub-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: .45rem;
-  margin-bottom: .5rem;
+  min-height: 1.6rem;
+  padding-right: 8rem;         /* room for "Paper details" */
 }
 
 .venue {
+
   font-family: var(--display);
   font-size: .74rem;
   font-weight: 600;
@@ -684,14 +760,6 @@ body:has(.theme-input:focus-visible) .theme-toggle {
   background: var(--accent-wash);
   border-radius: 4px;
   padding: .2rem .5rem;
-}
-
-.year {
-  font-family: var(--display);
-  font-size: .78rem;
-  font-weight: 500;
-  color: var(--ink-mute);
-  letter-spacing: .04em;
 }
 
 /* Award / status badges — add as many as you need.
@@ -723,7 +791,7 @@ body:has(.theme-input:focus-visible) .theme-toggle {
   line-height: 1.35;
   letter-spacing: -0.015em;
   color: var(--ink);
-  margin-bottom: .38rem;
+  margin-bottom: .3rem;
 }
 .pub-title a { color: inherit; transition: color .18s ease; }
 .pub-title a:hover { color: var(--accent); }
@@ -840,8 +908,17 @@ body:has(.theme-input:focus-visible) .theme-toggle {
   max-width: 46rem;
 }
 
-/* Publications sit above the pills row */
-.pub .pill-row { margin-top: .1rem; }
+/* "Paper details": the control sits at the right end of the meta line;
+   the panel opens full-width underneath it. */
+.pub-details { margin-top: 0; }
+.pub-details > summary {
+  position: absolute;
+  top: 0; right: 0;
+  height: 1.6rem;              /* matches .pub-meta min-height */
+}
+.pub-details > .disclose-body > * + * { margin-top: .75rem; }
+.pub-details .pub-authors { margin-bottom: 0; }
+.pub-details p { margin-bottom: 0; }
 
 
 /* =========================================================================
@@ -1293,6 +1370,33 @@ body:has(.theme-input:focus-visible) .theme-toggle {
   .news-date { padding-top: 0; }
 
   .exp-split { gap: 2.5rem; }
+}
+
+/* News and Publications on phones: only the two newest entries show until
+   the "Show N older / more" toggle is opened. The rest are hidden with
+   visibility (not display:none) so the CSS counter can still count them;
+   visibility also removes them from the tab order and screen readers. */
+@media screen and (max-width: 48rem) {
+  /* "Paper details" drops under the meta line so the badges keep the width. */
+  .pub-meta { padding-right: 0; }
+  .pub-details > summary { position: static; height: auto; margin-top: .45rem; }
+
+  .list-toggle { display: block; margin-top: 1.1rem; }
+  .is-collapsible:not(:has(> article:nth-of-type(3))) > .list-toggle { display: none; }
+
+  .is-collapsible:has(> .list-toggle:not([open])) > article:nth-of-type(n+3) {
+    visibility: hidden;
+    height: 0;
+    overflow: hidden;
+    padding-block: 0;
+    margin-block: 0;
+    border: 0;
+  }
+  /* The second entry is the visible last one while collapsed. */
+  .is-collapsible:has(> .list-toggle:not([open])) > article:nth-of-type(2) {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
 }
 
 @media print {

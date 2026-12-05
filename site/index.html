@@ -200,20 +200,16 @@
      the list, then move "is-latest" onto it (that class draws the emerald dot,
      so only the newest item should carry it).
 
-       <div class="news-date">    short date, e.g. Aug 2026
-       <h3 class="news-title">    the headline
-       <p>                        one or two sentences
-       <a class="news-link">      optional "read more" link
+       <div class="news-date">       short date, e.g. Aug 2026
+       <h3 class="news-title"><a>    the headline, linked to the news source
+       <p class="news-summary">      optional, newest item only: one short line
+                                     for timely details (date, place, …)
+       <details class="news-more">   the longer description, shown on demand
 
-     Once the list gets long, wrap the older items in:
-       <details class="news-more">
-         <summary>
-           <span class="label-more">Show earlier news</span>
-           <span class="label-less">Show fewer</span>
-           <svg class="chev"><use href="#i-chevron"></use></svg>
-         </summary>
-         ... older <article class="news-item"> blocks ...
-       </details>
+     Desktop shows every item. On phones only the two newest show at first;
+     the "Show N older updates" control at the bottom of the list counts the
+     rest by itself and hides itself when there are two items or fewer.
+     Keep it as the LAST child of .news-list and do not edit it.
      ===================================================================== -->
 <section class="section section--band" id="news">
   <div class="wrap">
@@ -222,80 +218,90 @@
       <h2 class="section-title">What I have been up to.</h2>
     </div>
 
-    <div class="news-list">
+    <div class="news-list is-collapsible">
 
       <article class="news-item is-latest">
         <div class="news-date">Oct 2026</div>
         <div class="news-body">
-          <h3 class="news-title">Spotlight poster at NeurIPS 2026</h3>
-          <p>
-            I'm excited to share that our paper “How Far Is Too Far? Object Recognition Declines Monotonically with Semantic Distance” has been accepted at NeurIPS 2026
-            as a spotlight poster! I'll be presenting it in Sydney on Wednesday, December 9,
-            5–8 PM local time, in Hall 1–4. If you're at NeurIPS, come by the poster I'd be happy to chat :)
-          </p>
-          <a class="news-link" href="https://neurips.cc/virtual/2026/loc/sydney/poster/148472" target="_blank" rel="noopener">
-            Poster session <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
-          </a>
+          <h3 class="news-title"><a href="https://neurips.cc/virtual/2026/loc/sydney/poster/148472" target="_blank" rel="noopener">Spotlight poster at NeurIPS 2026</a></h3>
+          <p class="news-summary">Sydney · Wed, Dec 9, 5–8 PM · Hall 1–4</p>
+          <details class="news-more">
+            <summary>More <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+            <p>
+              I'm excited to share that our paper “How Far Is Too Far? Object Recognition Declines Monotonically with Semantic Distance” has been accepted at NeurIPS 2026
+              as a spotlight poster! I'll be presenting it in Sydney on Wednesday, December 9,
+              5–8 PM local time, in Hall 1–4. If you're at NeurIPS, come by the poster I'd be happy to chat :)
+            </p>
+          </details>
         </div>
       </article>
 
       <article class="news-item">
         <div class="news-date">Aug 2026</div>
         <div class="news-body">
-          <h3 class="news-title">Algonauts Project Challenge 2027</h3>
-          <p>
-            We are excited to announce a new edition of the Algonauts Project Challenge,
-            launching at the end of 2026 in collaboration with CNeuroMod. The challenge will be
-            featured at CCN 2027 in Edinburgh. Stay tuned for more information!
-          </p>
-          <a class="news-link" href="https://algonautsproject.com/2027/index.html" target="_blank" rel="noopener">
-            Challenge page <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
-          </a>
+          <h3 class="news-title"><a href="https://algonautsproject.com/2027/index.html" target="_blank" rel="noopener">Algonauts Project Challenge 2027</a></h3>
+          <details class="news-more">
+            <summary>More <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+            <p>
+              We are excited to announce a new edition of the Algonauts Project Challenge,
+              launching at the end of 2026 in collaboration with CNeuroMod. The challenge will be
+              featured at CCN 2027 in Edinburgh. Stay tuned for more information!
+            </p>
+          </details>
         </div>
       </article>
 
       <article class="news-item">
         <div class="news-date">Jul 2026</div>
         <div class="news-body">
-          <h3 class="news-title">Spotlight paper at CCN 2026</h3>
-          <p>
-            Our paper “Vision Models Capture Complementary Representations in Children That
-            Converge in Adults” was selected as a Spotlight Presentation at CCN 2026, and for a
-            contributed talk in the Computational Psychiatry &amp; Development session.
-          </p>
-          <a class="news-link" href="https://2026.ccneuro.org/contributed-talk/?id=101" target="_blank" rel="noopener">
-            Session details <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
-          </a>
+          <h3 class="news-title"><a href="https://2026.ccneuro.org/contributed-talk/?id=101" target="_blank" rel="noopener">Spotlight paper at CCN 2026</a></h3>
+          <details class="news-more">
+            <summary>More <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+            <p>
+              Our paper “Vision Models Capture Complementary Representations in Children That
+              Converge in Adults” was selected as a Spotlight Presentation at CCN 2026, and for a
+              contributed talk in the Computational Psychiatry &amp; Development session.
+            </p>
+          </details>
         </div>
       </article>
 
       <article class="news-item">
         <div class="news-date">Jun 2026</div>
         <div class="news-body">
-          <h3 class="news-title">Presenting BERG at CCN 2026</h3>
-          <p>
-            We are excited to present BERG as part of a keynote and tutorial at CCN 2026,
-            showcasing how it can be used for in silico neuroscience.
-          </p>
-          <a class="news-link" href="https://2026.ccneuro.org/k-and-t-in-silico/" target="_blank" rel="noopener">
-            Keynote &amp; tutorial <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
-          </a>
+          <h3 class="news-title"><a href="https://2026.ccneuro.org/k-and-t-in-silico/" target="_blank" rel="noopener">Presenting BERG at CCN 2026</a></h3>
+          <details class="news-more">
+            <summary>More <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+            <p>
+              We are excited to present BERG as part of a keynote and tutorial at CCN 2026,
+              showcasing how it can be used for in silico neuroscience.
+            </p>
+          </details>
         </div>
       </article>
 
       <article class="news-item">
         <div class="news-date">Jan 2025</div>
         <div class="news-body">
-          <h3 class="news-title">🎉 The Algonauts 2025 Challenge is now online!</h3>
-          <p>
-            The Algonauts Project 2025 challenge focuses on predicting human brain responses to
-            complex multimodal movies. Important dates and features are now live!
-          </p>
-          <a class="news-link" href="https://algonautsproject.com/2025/index.html" target="_blank" rel="noopener">
-            Challenge website <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
-          </a>
+          <h3 class="news-title"><a href="https://algonautsproject.com/2025/index.html" target="_blank" rel="noopener">🎉 The Algonauts 2025 Challenge is now online!</a></h3>
+          <details class="news-more">
+            <summary>More <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+            <p>
+              The Algonauts Project 2025 challenge focuses on predicting human brain responses to
+              complex multimodal movies. Important dates and features are now live!
+            </p>
+          </details>
         </div>
       </article>
+
+      <!-- Phone-only "show older" control. Leave as the last child; no edits needed. -->
+      <details class="list-toggle">
+        <summary>
+          <span class="label-more">Show <span class="toggle-count"></span> older update<span class="plural">s</span></span>
+          <span class="label-less">Show fewer updates</span>
+          <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
+        </summary>
+      </details>
 
     </div>
   </div>
@@ -304,316 +310,338 @@
 
 <!-- =====================================================================
      PUBLICATIONS
-     TO ADD A PAPER: copy the whole <article class="pub"> block below and
-     edit the fields. Everything is optional except the title.
+     TO ADD A PAPER: copy one whole <article class="pub"> block to the top of
+     the list and edit the fields.
 
-       <span class="venue">      venue chip, e.g. CCN 2025 / arXiv
-       <span class="year">       year
-       <span class="badge ...">  optional. Classes available:
-                                   badge-highlight  (amber)
-                                   badge-award      (purple)
-                                   badge-oral       (blue)
-                                   badge-new        (emerald)
-                                 e.g. <span class="badge badge-award">Best Paper Candidate</span>
-       <span class="me">         wrap your own name to bold it
-       .pill-row                 one <a class="pill"> per link; icons available:
-                                   #i-paper #i-code #i-globe #i-video #i-data #i-book
-                                 for a link that isn't out yet, use
-                                   <span class="pill pill-soon">…</span>
-       .disclose                 the expandable abstract
+       <h3 class="pub-title"><a>  the full title, linked straight to the paper
+       <div class="pub-meta">     one line: venue + year, then any badges
+         <span class="venue">     venue and year together, e.g. CCN 2025
+         <span class="badge ..."> optional. Classes available:
+                                    badge-highlight  (amber)
+                                    badge-award      (purple)
+                                    badge-oral       (blue)
+                                    badge-new        (emerald)
+                                  e.g. <span class="badge badge-award">Best Paper Candidate</span>
+       <details class="disclose pub-details">   the "Paper details" panel:
+         <p class="pub-authors">  full author list; wrap your own name in
+                                  <span class="me"> to bold it
+         <p>                      the abstract
+         .pill-row                one <a class="pill"> per link; icons available:
+                                    #i-paper #i-code #i-globe #i-video #i-data #i-book
+                                  for a link that isn't out yet, use
+                                    <span class="pill pill-soon">…</span>
+
+     Desktop shows every paper. On phones only the two newest show at first;
+     the "Show N more papers" control counts the rest by itself. Keep it as
+     the LAST child of .pub-list and do not edit it.
      ===================================================================== -->
 <section class="section" id="publications">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Publications</p>
       <h2 class="section-title">Selected papers.</h2>
-      <p class="section-note">Newest first. Click a paper to read its abstract.</p>
+      <p class="section-note">Newest first. Open “Paper details” for authors, abstract and links.</p>
     </div>
 
-    <div class="pub-list">
+    <div class="pub-list is-collapsible">
 
       <!-- ---------------------------------------------------------------- -->
       <!-- Not released yet. Once the preprint is out:
              1. wrap the title in <a href="ARXIV_URL" target="_blank" rel="noopener">…</a>
              2. replace the <span class="pill pill-soon"> with a normal Paper pill
-             3. set the venue (e.g. arXiv) and delete the "Coming soon" badge -->
+             3. set the venue (e.g. arXiv 2026) and delete the "Coming soon" badge -->
       <article class="pub">
-        <div class="pub-meta">
-          <span class="venue">Preprint</span>
-          <span class="year">2026</span>
-          <span class="badge badge-new">Coming soon</span>
-        </div>
-
         <h3 class="pub-title">The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games</h3>
 
-        <p class="pub-authors">
-          <span class="me">Domenic Bersch</span>, Alessandro T. Gifford, Marie St-Laurent,
-          Yann Harel, Basile Pinsard, Julie Boyle, Cléo Lam, Hugo Delhaye, Aude Oliva,
-          Lune Bellec, Gemma Roig, Radoslaw M. Cichy
-        </p>
-
-        <div class="pill-row">
-          <span class="pill pill-soon">
-            <svg aria-hidden="true"><use href="#i-paper"></use></svg> Paper · releasing soon
-          </span>
-          <a class="pill" href="https://algonautsproject.com/2027/index.html" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-globe"></use></svg> Challenge
-          </a>
-        </div>
-
-        <details class="disclose">
-          <summary>Abstract <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
-          <div class="disclose-body">
-            Understanding how the brain links perception and action is a central goal of
-            computational neuroscience, yet computational models of the brain are mostly built to
-            predict neural responses to passive perception. To advance brain modeling of joint
-            perception and action, we introduce the 2027 edition of the Algonauts Project challenge,
-            How the Human Brain Makes Sense of Video Games, which brings together artificial and
-            biological intelligence researchers in modeling brain activity during gameplay. In
-            collaboration with the Courtois Project on Neuronal Modelling (CNeuroMod), we provide
-            gameplay video, audio, controller actions, and game event annotations aligned with over
-            190 hours of fMRI responses from five subjects to support the development of multimodal
-            brain encoding models that generalize beyond their training distribution. Models are
-            tested on both in-distribution and out-of-distribution games, with the final ranking
-            determined solely by the models’ out-of-distribution prediction accuracy. Open to all,
-            the challenge provides transparent, directly comparable results through public
-            leaderboards, and will end with a session at the 2027 Cognitive Computational
-            Neuroscience (CCN) conference in Edinburgh that will feature the winning models.
+        <div class="pub-foot">
+          <div class="pub-meta">
+            <span class="venue">Preprint 2026</span>
+            <span class="badge badge-new">Coming soon</span>
           </div>
-        </details>
+
+          <details class="disclose pub-details">
+            <summary>Paper details <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+            <div class="disclose-body">
+              <p class="pub-authors">
+                <span class="me">Domenic Bersch</span>, Alessandro T. Gifford, Marie St-Laurent,
+                Yann Harel, Basile Pinsard, Julie Boyle, Cléo Lam, Hugo Delhaye, Aude Oliva,
+                Lune Bellec, Gemma Roig, Radoslaw M. Cichy
+              </p>
+              <p>
+                Understanding how the brain links perception and action is a central goal of
+                computational neuroscience, yet computational models of the brain are mostly built to
+                predict neural responses to passive perception. To advance brain modeling of joint
+                perception and action, we introduce the 2027 edition of the Algonauts Project challenge,
+                How the Human Brain Makes Sense of Video Games, which brings together artificial and
+                biological intelligence researchers in modeling brain activity during gameplay. In
+                collaboration with the Courtois Project on Neuronal Modelling (CNeuroMod), we provide
+                gameplay video, audio, controller actions, and game event annotations aligned with over
+                190 hours of fMRI responses from five subjects to support the development of multimodal
+                brain encoding models that generalize beyond their training distribution. Models are
+                tested on both in-distribution and out-of-distribution games, with the final ranking
+                determined solely by the models’ out-of-distribution prediction accuracy. Open to all,
+                the challenge provides transparent, directly comparable results through public
+                leaderboards, and will end with a session at the 2027 Cognitive Computational
+                Neuroscience (CCN) conference in Edinburgh that will feature the winning models.
+              </p>
+              <div class="pill-row">
+                <span class="pill pill-soon">
+                  <svg aria-hidden="true"><use href="#i-paper"></use></svg> Paper · releasing soon
+                </span>
+                <a class="pill" href="https://algonautsproject.com/2027/index.html" target="_blank" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-globe"></use></svg> Challenge
+                </a>
+              </div>
+            </div>
+          </details>
+        </div>
       </article>
 
       <!-- ---------------------------------------------------------------- -->
       <article class="pub">
-        <div class="pub-meta">
-          <span class="venue">NeurIPS 2026</span>
-          <span class="year">2026</span>
-          <span class="badge badge-highlight"><svg aria-hidden="true"><use href="#i-star"></use></svg>Spotlight</span>
-        </div>
-
         <h3 class="pub-title">
           <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/148472" target="_blank" rel="noopener">How Far Is Too Far? Object Recognition Declines Monotonically with Semantic Distance</a>
         </h3>
 
-        <p class="pub-authors">
-          <span class="me">Domenic Bersch</span>, Hai Van Tran, Gemma Roig
-        </p>
-
-        <div class="pill-row">
-          <a class="pill" href="https://neurips.cc/virtual/2026/loc/sydney/poster/148472" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-paper"></use></svg> Paper
-          </a>
-        </div>
-
-        <details class="disclose">
-          <summary>Abstract <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
-          <div class="disclose-body">
-            Vision models are sensitive to object–background context, yet it remains unclear how
-            recognition changes as the semantic distance between objects and backgrounds increases.
-            We introduce ImageNet-OOC1k, a benchmark enabling continuous control of object–background
-            relationships via a consensus semantic dissimilarity axis. This formulation reveals a
-            highly consistent monotonic decline in recognition accuracy across 35 models spanning
-            convolutional neural networks, Vision Transformers, and vision–language models. Internal
-            analyses of Vision Transformers reveal aggregation failure, where object evidence is
-            present at the patch level but not consolidated into the final prediction. Leveraging
-            this characterization, a simple spatial re-ranking strategy recovers a subset of these
-            errors and improves accuracy by up to 5.4 percentage points. These results establish
-            context sensitivity as a continuous and predictable property of modern vision systems,
-            with Vision Transformer analyses showing that failures can arise from limitations in
-            aggregating competing signals rather than from missing object representations.
+        <div class="pub-foot">
+          <div class="pub-meta">
+            <span class="venue">NeurIPS 2026</span>
+            <span class="badge badge-highlight"><svg aria-hidden="true"><use href="#i-star"></use></svg>Spotlight</span>
           </div>
-        </details>
+
+          <details class="disclose pub-details">
+            <summary>Paper details <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+            <div class="disclose-body">
+              <p class="pub-authors">
+                <span class="me">Domenic Bersch</span>, Hai Van Tran, Gemma Roig
+              </p>
+              <p>
+                Vision models are sensitive to object–background context, yet it remains unclear how
+                recognition changes as the semantic distance between objects and backgrounds increases.
+                We introduce ImageNet-OOC1k, a benchmark enabling continuous control of object–background
+                relationships via a consensus semantic dissimilarity axis. This formulation reveals a
+                highly consistent monotonic decline in recognition accuracy across 35 models spanning
+                convolutional neural networks, Vision Transformers, and vision–language models. Internal
+                analyses of Vision Transformers reveal aggregation failure, where object evidence is
+                present at the patch level but not consolidated into the final prediction. Leveraging
+                this characterization, a simple spatial re-ranking strategy recovers a subset of these
+                errors and improves accuracy by up to 5.4 percentage points. These results establish
+                context sensitivity as a continuous and predictable property of modern vision systems,
+                with Vision Transformer analyses showing that failures can arise from limitations in
+                aggregating competing signals rather than from missing object representations.
+              </p>
+              <div class="pill-row">
+                <a class="pill" href="https://neurips.cc/virtual/2026/loc/sydney/poster/148472" target="_blank" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-paper"></use></svg> Paper
+                </a>
+              </div>
+            </div>
+          </details>
+        </div>
       </article>
 
       <!-- ---------------------------------------------------------------- -->
       <article class="pub">
-        <div class="pub-meta">
-          <span class="venue">CCN 2026</span>
-          <span class="year">2026</span>
-          <span class="badge badge-highlight"><svg aria-hidden="true"><use href="#i-star"></use></svg>Spotlight</span>
-          <span class="badge badge-oral">Contributed Talk</span>
-        </div>
-
         <h3 class="pub-title">
           <a href="https://openreview.net/pdf?id=m1dF6mmYSn" target="_blank" rel="noopener">Vision Models Capture Complementary Representations in Children That Converge in Adults</a>
         </h3>
 
-        <p class="pub-authors">
-          <span class="me">Domenic Bersch</span>, Timothy Schaumlöffel, Michela Proietti,
-          Antonia Franaszek-Traczewska, Hannah Elisabeth Zwad, Siying Xie, Marlena Baldauf,
-          Teresa Sylvester, Christina Maria Schätz, Moritz Köster, Stefanie Höhl,
-          Bert Turtleton, Radoslaw M. Cichy, Gemma Roig
-        </p>
-
-        <div class="pill-row">
-          <a class="pill" href="https://arxiv.org/abs/2610.16860" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-paper"></use></svg> Paper
-          </a>
-          <a class="pill" href="https://youtu.be/UjLXNtJN6bg?list=PLNWftEg2R4s7X_rPE8bthcaxtsCfWepsJ&amp;t=2419" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-video"></use></svg> Talk at CCN 2026
-          </a>
-        </div>
-
-        <details class="disclose">
-          <summary>Abstract <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
-          <div class="disclose-body">
-            How the relationship between image-text aligned and vision-only models changes across
-            development remains unknown. To address this, we applied time-resolved representational
-            similarity analysis to EEG data from 8-year-olds, 12-year-olds, and adults. Commonality
-            analysis showed complementary structure for image-text aligned versus vision-only models
-            at 8 years, near-zero shared variance at 12 years, and greater overlap in adults, while
-            both retained unique variance at all ages. This pattern generalized across model
-            pairings, whereas vision-only model pairs showed overlapping variance at every age,
-            suggesting a double dissociation. Within-category structure appeared complementary even
-            in adults, suggesting that image-text aligned training may capture fine-grained structure
-            not recovered by vision-only training. Together, these findings suggest that image-text
-            aligned and vision-only models capture distinct aspects of visual representations that
-            become more aligned in adulthood, and that vision-only models alone may miss structure
-            relevant for developmental model-brain alignment.
+        <div class="pub-foot">
+          <div class="pub-meta">
+            <span class="venue">CCN 2026</span>
+            <span class="badge badge-highlight"><svg aria-hidden="true"><use href="#i-star"></use></svg>Spotlight</span>
+            <span class="badge badge-oral">Contributed Talk</span>
           </div>
-        </details>
+
+          <details class="disclose pub-details">
+            <summary>Paper details <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+            <div class="disclose-body">
+              <p class="pub-authors">
+                <span class="me">Domenic Bersch</span>, Timothy Schaumlöffel, Michela Proietti,
+                Antonia Franaszek-Traczewska, Hannah Elisabeth Zwad, Siying Xie, Marlena Baldauf,
+                Teresa Sylvester, Christina Maria Schätz, Moritz Köster, Stefanie Höhl,
+                Bert Turtleton, Radoslaw M. Cichy, Gemma Roig
+              </p>
+              <p>
+                How the relationship between image-text aligned and vision-only models changes across
+                development remains unknown. To address this, we applied time-resolved representational
+                similarity analysis to EEG data from 8-year-olds, 12-year-olds, and adults. Commonality
+                analysis showed complementary structure for image-text aligned versus vision-only models
+                at 8 years, near-zero shared variance at 12 years, and greater overlap in adults, while
+                both retained unique variance at all ages. This pattern generalized across model
+                pairings, whereas vision-only model pairs showed overlapping variance at every age,
+                suggesting a double dissociation. Within-category structure appeared complementary even
+                in adults, suggesting that image-text aligned training may capture fine-grained structure
+                not recovered by vision-only training. Together, these findings suggest that image-text
+                aligned and vision-only models capture distinct aspects of visual representations that
+                become more aligned in adulthood, and that vision-only models alone may miss structure
+                relevant for developmental model-brain alignment.
+              </p>
+              <div class="pill-row">
+                <a class="pill" href="https://arxiv.org/abs/2610.16860" target="_blank" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-paper"></use></svg> Paper
+                </a>
+                <a class="pill" href="https://youtu.be/UjLXNtJN6bg?list=PLNWftEg2R4s7X_rPE8bthcaxtsCfWepsJ&amp;t=2419" target="_blank" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-video"></use></svg> Talk at CCN 2026
+                </a>
+              </div>
+            </div>
+          </details>
+        </div>
       </article>
 
       <!-- ---------------------------------------------------------------- -->
       <article class="pub">
-        <div class="pub-meta">
-          <span class="venue">CCN 2025</span>
-          <span class="year">2025</span>
-        </div>
-
         <h3 class="pub-title">
           <a href="https://2025.ccneuro.org/abstract_pdf/Gifford_2025_Catalyzing_silico_neuroscience_toolkit_accurate_encoding.pdf" target="_blank" rel="noopener">Catalyzing in silico neuroscience with a toolkit of accurate encoding models of the brain</a>
         </h3>
 
-        <p class="pub-authors">
-          Alessandro T. Gifford, <span class="me">Domenic Bersch</span>, Gemma Roig, Radoslaw M. Cichy
-        </p>
-
-        <div class="pill-row">
-          <a class="pill" href="https://2025.ccneuro.org/abstract_pdf/Gifford_2025_Catalyzing_silico_neuroscience_toolkit_accurate_encoding.pdf" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-paper"></use></svg> Paper
-          </a>
-          <a class="pill" href="https://2025.ccneuro.org/poster/?id=dIxr3CPuPR" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-data"></use></svg> Poster
-          </a>
-          <a class="pill" href="https://gifale95.github.io/BERG/" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-globe"></use></svg> Website
-          </a>
-          <a class="pill" href="https://github.com/gifale95/BERG" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-code"></use></svg> Code
-          </a>
-          <a class="pill" href="https://brain-encoding-response-generator.readthedocs.io/en/latest/index.html" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-book"></use></svg> Docs
-          </a>
-        </div>
-
-        <details class="disclose">
-          <summary>Abstract <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
-          <div class="disclose-body">
-            In silico neural responses generated from encoding models increasingly resemble in vivo
-            responses recorded from real brains, enabling the novel research paradigm of in silico
-            neuroscience. In silico neuroscience scales beyond what is possible with in vivo data,
-            allowing to explore and test scientific hypotheses across vastly larger solution spaces.
-            To catalyze this emerging research paradigm, here we introduce the Brain Encoding Response
-            Generator (BERG), a resource consisting of multiple pre-trained encoding models of the
-            brain and a Python package to generate accurate in silico neural responses to massive
-            amounts of arbitrary stimuli with a few lines of code. We show that BERG's encoding models
-            accurately predict neural responses to visual stimuli, and that these in silico responses
-            reproduce key neural signatures of visual processing in the brain. Together, this opens the
-            doors to using in silico neural responses for scientific discovery, which we envision will
-            lead to a more efficient and reproducible science.
+        <div class="pub-foot">
+          <div class="pub-meta">
+            <span class="venue">CCN 2025</span>
           </div>
-        </details>
+
+          <details class="disclose pub-details">
+            <summary>Paper details <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+            <div class="disclose-body">
+              <p class="pub-authors">
+                Alessandro T. Gifford, <span class="me">Domenic Bersch</span>, Gemma Roig, Radoslaw M. Cichy
+              </p>
+              <p>
+                In silico neural responses generated from encoding models increasingly resemble in vivo
+                responses recorded from real brains, enabling the novel research paradigm of in silico
+                neuroscience. In silico neuroscience scales beyond what is possible with in vivo data,
+                allowing to explore and test scientific hypotheses across vastly larger solution spaces.
+                To catalyze this emerging research paradigm, here we introduce the Brain Encoding Response
+                Generator (BERG), a resource consisting of multiple pre-trained encoding models of the
+                brain and a Python package to generate accurate in silico neural responses to massive
+                amounts of arbitrary stimuli with a few lines of code. We show that BERG's encoding models
+                accurately predict neural responses to visual stimuli, and that these in silico responses
+                reproduce key neural signatures of visual processing in the brain. Together, this opens the
+                doors to using in silico neural responses for scientific discovery, which we envision will
+                lead to a more efficient and reproducible science.
+              </p>
+              <div class="pill-row">
+                <a class="pill" href="https://2025.ccneuro.org/abstract_pdf/Gifford_2025_Catalyzing_silico_neuroscience_toolkit_accurate_encoding.pdf" target="_blank" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-paper"></use></svg> Paper
+                </a>
+                <a class="pill" href="https://2025.ccneuro.org/poster/?id=dIxr3CPuPR" target="_blank" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-data"></use></svg> Poster
+                </a>
+                <a class="pill" href="https://gifale95.github.io/BERG/" target="_blank" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-globe"></use></svg> Website
+                </a>
+                <a class="pill" href="https://github.com/gifale95/BERG" target="_blank" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-code"></use></svg> Code
+                </a>
+                <a class="pill" href="https://brain-encoding-response-generator.readthedocs.io/en/latest/index.html" target="_blank" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-book"></use></svg> Docs
+                </a>
+              </div>
+            </div>
+          </details>
+        </div>
       </article>
 
       <!-- ---------------------------------------------------------------- -->
       <article class="pub">
-        <div class="pub-meta">
-          <span class="venue">arXiv</span>
-          <span class="year">2025</span>
-        </div>
-
         <h3 class="pub-title">
           <a href="https://arxiv.org/abs/2501.00504" target="_blank" rel="noopener">The Algonauts Project 2025 Challenge: How the Human Brain Makes Sense of Multimodal Movies</a>
         </h3>
 
-        <p class="pub-authors">
-          Alessandro T. Gifford, <span class="me">Domenic Bersch</span>, Marie St-Laurent,
-          Basile Pinsard, Julie Boyle, Lune Bellec, Aude Oliva, Gemma Roig, Radoslaw M. Cichy
-        </p>
-
-        <div class="pill-row">
-          <a class="pill" href="https://doi.org/10.48550/arXiv.2501.00504" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-paper"></use></svg> Paper
-          </a>
-          <a class="pill" href="https://algonautsproject.com/2025/index.html" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-globe"></use></svg> Challenge
-          </a>
-          <a class="pill" href="https://www.youtube.com/watch?v=KvLDpsIO2eg" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-video"></use></svg> Video
-          </a>
-        </div>
-
-        <details class="disclose">
-          <summary>Abstract <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
-          <div class="disclose-body">
-            There is growing symbiosis between artificial and biological intelligence sciences: neural
-            principles inspire new intelligent machines, which are in turn used to advance our
-            theoretical understanding of the brain. To promote further collaboration between biological
-            and artificial intelligence researchers, we introduce the 2025 edition of the Algonauts
-            Project challenge: How the Human Brain Makes Sense of Multimodal Movies. In collaboration
-            with the Courtois Project on Neuronal Modelling (CNeuroMod), this edition aims to bring
-            forth a new generation of brain encoding models that are multimodal and that generalize
-            well beyond their training distribution, by training them on the largest dataset of fMRI
-            responses to movie watching available to date.
+        <div class="pub-foot">
+          <div class="pub-meta">
+            <span class="venue">arXiv 2025</span>
           </div>
-        </details>
+
+          <details class="disclose pub-details">
+            <summary>Paper details <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+            <div class="disclose-body">
+              <p class="pub-authors">
+                Alessandro T. Gifford, <span class="me">Domenic Bersch</span>, Marie St-Laurent,
+                Basile Pinsard, Julie Boyle, Lune Bellec, Aude Oliva, Gemma Roig, Radoslaw M. Cichy
+              </p>
+              <p>
+                There is growing symbiosis between artificial and biological intelligence sciences: neural
+                principles inspire new intelligent machines, which are in turn used to advance our
+                theoretical understanding of the brain. To promote further collaboration between biological
+                and artificial intelligence researchers, we introduce the 2025 edition of the Algonauts
+                Project challenge: How the Human Brain Makes Sense of Multimodal Movies. In collaboration
+                with the Courtois Project on Neuronal Modelling (CNeuroMod), this edition aims to bring
+                forth a new generation of brain encoding models that are multimodal and that generalize
+                well beyond their training distribution, by training them on the largest dataset of fMRI
+                responses to movie watching available to date.
+              </p>
+              <div class="pill-row">
+                <a class="pill" href="https://doi.org/10.48550/arXiv.2501.00504" target="_blank" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-paper"></use></svg> Paper
+                </a>
+                <a class="pill" href="https://algonautsproject.com/2025/index.html" target="_blank" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-globe"></use></svg> Challenge
+                </a>
+                <a class="pill" href="https://www.youtube.com/watch?v=KvLDpsIO2eg" target="_blank" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-video"></use></svg> Video
+                </a>
+              </div>
+            </div>
+          </details>
+        </div>
       </article>
 
       <!-- ---------------------------------------------------------------- -->
       <article class="pub">
-        <div class="pub-meta">
-          <span class="venue">Frontiers in Neuroinformatics</span>
-          <span class="year">2025</span>
-          <span class="badge badge-oral">Oral at VSS</span>
-        </div>
-
         <h3 class="pub-title">
           <a href="https://www.frontiersin.org/journals/neuroinformatics/articles/10.3389/fninf.2025.1515873/abstract" target="_blank" rel="noopener">Net2Brain: A Toolbox to Compare Artificial Vision Models with Human Brain Responses</a>
         </h3>
 
-        <p class="pub-authors">
-          <span class="me">Domenic Bersch</span>, Kshitij Dwivedi, Martina Vilas,
-          Radoslaw M. Cichy, Gemma Roig
-        </p>
-
-        <div class="pill-row">
-          <a class="pill" href="https://www.frontiersin.org/journals/neuroinformatics/articles/10.3389/fninf.2025.1515873/abstract" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-paper"></use></svg> Paper
-          </a>
-          <a class="pill" href="https://github.com/cvai-roig-lab/Net2Brain" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-code"></use></svg> Code
-          </a>
-          <a class="pill" href="https://www.youtube.com/watch?v=YP3pZvZLjzE" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-video"></use></svg> Oral talk at VSS
-          </a>
-        </div>
-
-        <details class="disclose">
-          <summary>Abstract <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
-          <div class="disclose-body">
-            We introduce Net2Brain, a graphical and command-line user interface toolbox for comparing
-            the representational spaces of artificial deep neural networks (DNNs) and human brain
-            recordings. Net2Brain supports activations from over 600 DNNs trained on diverse
-            vision-related tasks (e.g., semantic segmentation, depth estimation, action recognition),
-            for both image and video datasets. It computes representational dissimilarity matrices
-            (RDMs) from activations and compares them to brain recordings using representational
-            similarity analysis (RSA), weighted RSA, and searchlight search. The toolbox also allows
-            integration of new stimuli and brain recording datasets. An example demonstrates its
-            utility for testing cognitive computational neuroscience hypotheses.
+        <div class="pub-foot">
+          <div class="pub-meta">
+            <span class="venue">Frontiers in Neuroinformatics 2025</span>
+            <span class="badge badge-oral">Oral at VSS</span>
           </div>
-        </details>
+
+          <details class="disclose pub-details">
+            <summary>Paper details <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+            <div class="disclose-body">
+              <p class="pub-authors">
+                <span class="me">Domenic Bersch</span>, Kshitij Dwivedi, Martina Vilas,
+                Radoslaw M. Cichy, Gemma Roig
+              </p>
+              <p>
+                We introduce Net2Brain, a graphical and command-line user interface toolbox for comparing
+                the representational spaces of artificial deep neural networks (DNNs) and human brain
+                recordings. Net2Brain supports activations from over 600 DNNs trained on diverse
+                vision-related tasks (e.g., semantic segmentation, depth estimation, action recognition),
+                for both image and video datasets. It computes representational dissimilarity matrices
+                (RDMs) from activations and compares them to brain recordings using representational
+                similarity analysis (RSA), weighted RSA, and searchlight search. The toolbox also allows
+                integration of new stimuli and brain recording datasets. An example demonstrates its
+                utility for testing cognitive computational neuroscience hypotheses.
+              </p>
+              <div class="pill-row">
+                <a class="pill" href="https://www.frontiersin.org/journals/neuroinformatics/articles/10.3389/fninf.2025.1515873/abstract" target="_blank" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-paper"></use></svg> Paper
+                </a>
+                <a class="pill" href="https://github.com/cvai-roig-lab/Net2Brain" target="_blank" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-code"></use></svg> Code
+                </a>
+                <a class="pill" href="https://www.youtube.com/watch?v=YP3pZvZLjzE" target="_blank" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-video"></use></svg> Oral talk at VSS
+                </a>
+              </div>
+            </div>
+          </details>
+        </div>
       </article>
+
+      <!-- Phone-only "show more" control. Leave as the last child; no edits needed. -->
+      <details class="list-toggle">
+        <summary>
+          <span class="label-more">Show <span class="toggle-count"></span> more paper<span class="plural">s</span></span>
+          <span class="label-less">Show fewer papers</span>
+          <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
+        </summary>
+      </details>
 
     </div>
   </div>
