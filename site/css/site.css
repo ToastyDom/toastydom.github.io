@@ -762,6 +762,16 @@ body:has(.theme-input:focus-visible) .theme-toggle {
 }
 .pill svg { width: .85rem; height: .85rem; flex: none; }
 
+/* Placeholder pill for a link that isn't available yet (use a <span>, not <a>). */
+.pill-soon,
+.pill-soon:hover {
+  color: var(--ink-mute);
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--rule-strong);
+  cursor: default;
+}
+
 /* --- Expandable abstract --- */
 .disclose { margin-top: .75rem; }
 .disclose > summary {

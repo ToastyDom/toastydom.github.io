@@ -318,6 +318,8 @@
        <span class="me">         wrap your own name to bold it
        .pill-row                 one <a class="pill"> per link; icons available:
                                    #i-paper #i-code #i-globe #i-video #i-data #i-book
+                                 for a link that isn't out yet, use
+                                   <span class="pill pill-soon">…</span>
        .disclose                 the expandable abstract
      ===================================================================== -->
 <section class="section" id="publications">
@@ -329,6 +331,57 @@
     </div>
 
     <div class="pub-list">
+
+      <!-- ---------------------------------------------------------------- -->
+      <!-- Not released yet. Once the preprint is out:
+             1. wrap the title in <a href="ARXIV_URL" target="_blank" rel="noopener">…</a>
+             2. replace the <span class="pill pill-soon"> with a normal Paper pill
+             3. set the venue (e.g. arXiv) and delete the "Coming soon" badge -->
+      <article class="pub">
+        <div class="pub-meta">
+          <span class="venue">Preprint</span>
+          <span class="year">2026</span>
+          <span class="badge badge-new">Coming soon</span>
+        </div>
+
+        <h3 class="pub-title">The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games</h3>
+
+        <p class="pub-authors">
+          <span class="me">Domenic Bersch</span>, Alessandro T. Gifford, Marie St-Laurent,
+          Yann Harel, Basile Pinsard, Julie Boyle, Cléo Lam, Hugo Delhaye, Aude Oliva,
+          Lune Bellec, Gemma Roig, Radoslaw M. Cichy
+        </p>
+
+        <div class="pill-row">
+          <span class="pill pill-soon">
+            <svg aria-hidden="true"><use href="#i-paper"></use></svg> Paper · releasing soon
+          </span>
+          <a class="pill" href="https://algonautsproject.com/2027/index.html" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-globe"></use></svg> Challenge
+          </a>
+        </div>
+
+        <details class="disclose">
+          <summary>Abstract <svg class="chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+          <div class="disclose-body">
+            Understanding how the brain links perception and action is a central goal of
+            computational neuroscience, yet computational models of the brain are mostly built to
+            predict neural responses to passive perception. To advance brain modeling of joint
+            perception and action, we introduce the 2027 edition of the Algonauts Project challenge,
+            How the Human Brain Makes Sense of Video Games, which brings together artificial and
+            biological intelligence researchers in modeling brain activity during gameplay. In
+            collaboration with the Courtois Project on Neuronal Modelling (CNeuroMod), we provide
+            gameplay video, audio, controller actions, and game event annotations aligned with over
+            190 hours of fMRI responses from five subjects to support the development of multimodal
+            brain encoding models that generalize beyond their training distribution. Models are
+            tested on both in-distribution and out-of-distribution games, with the final ranking
+            determined solely by the models’ out-of-distribution prediction accuracy. Open to all,
+            the challenge provides transparent, directly comparable results through public
+            leaderboards, and will end with a session at the 2027 Cognitive Computational
+            Neuroscience (CCN) conference in Edinburgh that will feature the winning models.
+          </div>
+        </details>
+      </article>
 
       <!-- ---------------------------------------------------------------- -->
       <article class="pub">
